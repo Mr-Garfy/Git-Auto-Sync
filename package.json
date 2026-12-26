@@ -1,0 +1,21 @@
+{
+  "name": "typora-plugin-git-autosync",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Typora 社区插件：启动时拉取、保存时自动提交并推送到指定分支",
+  "scripts": {
+    "build": "node build.mjs",
+    "pack": "node build.mjs && node scripts/pack.mjs",
+    "install-plugin": "node scripts/install.mjs",
+    "test": "node test/e2e.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@typora-community-plugin/core": "^2.10.107",
+    "@typora-community-plugin/esbuild-plugin-typora": "^1.0.12",
+    "@typora-community-plugin/typora-types": "^1.0.20",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.0"
+  }
+}

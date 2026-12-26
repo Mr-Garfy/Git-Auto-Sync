@@ -1,0 +1,45 @@
+name: Release plugin
+
+on:
+  push:
+    tags:
+      - '*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check tag matches manifest version
+        run: |
+          VERSION=$(node -p "JSON.parse(require('fs').readFileSync('src/manifest.json','utf8')).version")
+          if [ "$VERSION" != "${GITHUB_REF_NAME}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match src/manifest.json version ${VERSION}"
+            exit 1
+          fi
+
+      - name: Run tests
+        run: npm test
+
+      - name: Build and pack plugin.zip
+        run: npm run pack
+
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" plugin.zip \
+            --title "${GITHUB_REF_NAME}" \
+            --generate-notes
