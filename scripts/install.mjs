@@ -15,7 +15,7 @@ if (!fs.existsSync(manifestPath) || !fs.existsSync(path.join(distDir, 'main.js')
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'))
 
 // 旧版本使用过的插件 id：安装新 id 时顺带禁用，避免重复加载
-const LEGACY_IDS = ['git-autosync']
+const LEGACY_IDS = ['git-autosync', 'garfy.git-autosync']
 
 function candidates() {
   const list = []

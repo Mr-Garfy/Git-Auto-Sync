@@ -62,18 +62,18 @@ npm run install-plugin
 `npm run install-plugin` 会：
 
 1. 自动查找 typora-community-plugin 的插件数据目录（优先环境变量 `TYPORA_PLUGIN_DIR`，其次平台默认目录与 `~/.typora/community-plugins`）；
-2. 把 `dist/main.js`、`dist/manifest.json` 复制到 `plugins/garfy.git-autosync/`；
-3. 在 `settings/plugins.json` 中把 `"garfy.git-autosync"` 设为 `true`（启用插件），并自动移除旧版 id `git-autosync` 的启用项。
+2. 把 `dist/main.js`、`dist/manifest.json` 复制到 `plugins/mr-garfy.git-autosync/`；
+3. 在 `settings/plugins.json` 中把 `"mr-garfy.git-autosync"` 设为 `true`（启用插件），并自动移除旧版 id（`git-autosync`、`garfy.git-autosync`）的启用项。
 
 安装完成后**完全退出并重新打开 Typora**，打开「设置 → 插件」，找到 **Git Auto Sync** 进行配置。
 
 #### 手动安装
 
-把 `dist/main.js` 和 `dist/manifest.json` 复制到插件数据目录的 `plugins/garfy.git-autosync/` 下，并在 `settings/plugins.json` 中添加：
+把 `dist/main.js` 和 `dist/manifest.json` 复制到插件数据目录的 `plugins/mr-garfy.git-autosync/` 下，并在 `settings/plugins.json` 中添加：
 
 ```json
 {
-  "garfy.git-autosync": true
+  "mr-garfy.git-autosync": true
 }
 ```
 
@@ -226,7 +226,7 @@ git rm -r --cached work
 
 ```
 src/main.ts              插件源码（单文件）
-src/manifest.json        插件清单（id: garfy.git-autosync，repo: Garfy/Git-Auto-Sync）
+src/manifest.json        插件清单（id: mr-garfy.git-autosync，repo: Mr-Garfy/Git-Auto-Sync）
 build.mjs                esbuild 构建脚本（输出 dist/main.js、dist/manifest.json）
 scripts/pack.mjs         打包 dist 为 plugin.zip（根目录含 manifest.json、main.js）
 scripts/install.mjs      安装并启用插件到本机 typora-community-plugin
@@ -314,18 +314,18 @@ npm run install-plugin
 `npm run install-plugin` will:
 
 1. Locate typora-community-plugin's data directory (honoring `TYPORA_PLUGIN_DIR` first, then the platform default and `~/.typora/community-plugins`);
-2. Copy `dist/main.js` and `dist/manifest.json` into `plugins/garfy.git-autosync/`;
-3. Enable the plugin by setting `"garfy.git-autosync": true` in `settings/plugins.json` (the legacy id `git-autosync` is removed automatically).
+2. Copy `dist/main.js` and `dist/manifest.json` into `plugins/mr-garfy.git-autosync/`;
+3. Enable the plugin by setting `"mr-garfy.git-autosync": true` in `settings/plugins.json` (legacy ids `git-autosync` and `garfy.git-autosync` are removed automatically).
 
 Then **fully quit and reopen Typora**, go to **Settings → Plugins**, find **Git Auto Sync**, and configure it.
 
 #### Manual installation
 
-Copy `dist/main.js` and `dist/manifest.json` into `<plugin data dir>/plugins/garfy.git-autosync/`, and set in `settings/plugins.json`:
+Copy `dist/main.js` and `dist/manifest.json` into `<plugin data dir>/plugins/mr-garfy.git-autosync/`, and set in `settings/plugins.json`:
 
 ```json
 {
-  "garfy.git-autosync": true
+  "mr-garfy.git-autosync": true
 }
 ```
 
@@ -478,7 +478,7 @@ Commit on the next save (or run a manual push) to remove `work` from the remote.
 
 ```
 src/main.ts              Plugin source (single file)
-src/manifest.json        Plugin manifest (id: garfy.git-autosync, repo: Garfy/Git-Auto-Sync)
+src/manifest.json        Plugin manifest (id: mr-garfy.git-autosync, repo: Mr-Garfy/Git-Auto-Sync)
 build.mjs                esbuild build script (outputs dist/main.js, dist/manifest.json)
 scripts/pack.mjs         Packs dist/ into plugin.zip (manifest.json + main.js at zip root)
 scripts/install.mjs      Installs and enables the plugin for typora-community-plugin
